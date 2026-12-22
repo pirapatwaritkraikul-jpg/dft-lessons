@@ -5,21 +5,22 @@ plane-wave calculations. Every figure computes the equation shown beside it, liv
 and the physics changes. Examples include a real 1D Kohn–Sham SCF solver, LDA/GGA functionals, a 3D Brillouin zone
 and plane-wave band structures.
 
-**Open the lessons (version 2):** https://pirapatwaritkraikul-jpg.github.io/dft-lessons/v2/
+**Open the lessons (version 3):** https://pirapatwaritkraikul-jpg.github.io/dft-lessons/v3/
 
-Version 1: https://pirapatwaritkraikul-jpg.github.io/dft-lessons/
+Version 2: https://pirapatwaritkraikul-jpg.github.io/dft-lessons/v2/ · Version 1: https://pirapatwaritkraikul-jpg.github.io/dft-lessons/
 
-Version 2 presents the course as a contour map of an electron density: twelve iso-density sheets, one per lesson,
-computed live from a water molecule you can drag. Plots follow the light or dark theme and are set like journal
-figures, 22 "try it" tasks are checked by the page itself, and controls stay full size on a phone.
+Version 3 cuts the electron cloud open: each lesson has its own solid (a density, an orbital, an exchange hole, a
+Fermi surface…), computed from its formula on the graphics card. Drag to turn it, use "Cut deeper" to move the cutting
+plane. In a lesson the explanation scrolls beside a figure that stays in view; 22 tasks are checked by the page itself,
+and figures follow the light or dark theme.
 
 | | |
 |---|---|
-| Lessons | `lessons/01.html` … `lessons/12.html`: explanation + live figure per section, key takeaways, 3-question self-check |
+| Lessons | `v3/01.html` … `v3/12.html`: explanation + live figure per section, checked tasks, 3-question self-check |
 | Slide mode | `slides/index.html`: the same figures as a 16:9 lecture deck (← → keys, `O` overview, `F` full screen) |
 
 Works in any modern browser on a computer, tablet or phone (needs an internet connection for the math and 3D
-libraries). On a phone, tap **Expand ⤢** on a figure or pinch to zoom.
+libraries). On a phone, tap the arrows at the corner of a figure to see it full screen.
 
 ## Lessons
 
@@ -50,8 +51,11 @@ js/chNN.js            the sections and live figures of chapter NN (used by both 
 js/lessons.js         lesson goals, key takeaways and quiz questions
 js/site.js            lesson-page and home-page runtime
 css/site.css          lesson site styles      css/deck.css   slide-mode styles
+v3/                   version 3: sculpt.js (solids and cutting plane, WebGL2), engine.js (figures, theme), app.js (pages),
+                      challenges.js, chNN.js (figures), css/site.css
 v2/                   version 2: engine.js (figures, theme), relief.js (contour model), app.js (pages),
                       challenges.js (self-checking tasks), chNN.js (figures), css/site.css
+tools/build-v3.mjs    regenerates v3/index.html and v3/NN.html
 tools/build-v2.mjs    regenerates v2/index.html and v2/NN.html
 tools/build.mjs       regenerates index.html, lessons/*.html and slides/index.html
 ```

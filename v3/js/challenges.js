@@ -1,0 +1,30 @@
+/* "Try it" tasks, checked by the page from the figure's own controls and read-outs.
+ * Key: lesson-section. ok(g, t): g(label) = value of the control whose label starts with `label`; t = read-out text. */
+window.CHALLENGES = (() => {
+  const near = (v, a, tol) => v != null && Math.abs(v - a) <= tol + 1e-9;
+  const after = (t, key) => { const i = t.indexOf(key); if (i < 0) return NaN; const m = t.slice(i + key.length).replace(/−/g, '-').match(/-?\d+(\.\d+)?/); return m ? +m[0] : NaN; };
+  return {
+    '1-3': { ask: 'One DFT step on 100 atoms takes 10 minutes here. Find the system size at which one step takes a full day.', ok: (g) => near(Math.pow(10, g('N')), 524, 28), won: 'About 524 atoms: 10 min × (N/100)³ = 1 day. Five times the atoms costs over a hundred times the time.' },
+    '1-5': { ask: 'Raise θ until an alloy with x = 0.5 no longer decomposes.', ok: (g) => near(g('x'), 0.5, 0.02) && g('θ') >= 1, won: 'At T ≥ T_c the free energy has one minimum, so f″ ≥ 0 everywhere and the mixture stays uniform.' },
+    '2-1': { ask: 'Make the interference fringes 1 mm apart or wider.', ok: (g) => g('λ') / g('d') >= 0.999, won: 'The spacing is λL/d: longer wavelength or narrower slit separation spreads the fringes.' },
+    '2-4': { ask: 'Keep n = 3 and bring its energy below 1 Ha.', ok: (g) => g('n') === 3 && g('L') > 6.66, won: 'E₃ = 9π²/2L² drops below 1 Ha once L exceeds 6.7 bohr. A wider box means lower, closer levels.' },
+    '2-7': { ask: 'Tune the trial function until its energy equals the exact ground state, ½ Ha.', ok: (g) => near(g('α'), 0.5, 0.011) && near(g('x₀'), 0, 0.021), won: 'α = ½ and x₀ = 0 reproduce the true ground state of the oscillator, so ⟨H⟩ = E₀.' },
+    '3-4': { ask: 'Stretch the molecule until the nuclear repulsion has dropped to 0.5 Ha.', ok: (g) => near(g('R'), 2, 0.03), won: 'V_nn = 1/R, so R = 2 bohr. For fixed nuclei it is only a number added to the electronic energy.' },
+    '3-5': { ask: 'Choose a and b so that the antisymmetric wavefunction vanishes everywhere.', ok: (g) => g('a') === g('b') && g('') === -1, won: 'With a = b the two terms cancel. Two identical fermions cannot share one state: the Pauli principle.' },
+    '4-1': { ask: 'With M = 10 grid points per axis, how many electrons does it take before Ψ needs more numbers than there are atoms in the universe (10⁸⁰)?', ok: (g) => g('M') === 10 && g('N') >= 25 && g('N') <= 26, won: '25 electrons: (2·10³)²⁵ ≈ 10⁸². One small molecule already defeats any computer.' },
+    '4-6': { ask: 'With the Slater trial function, reach the exact energy of hydrogen.', ok: (g) => g('trial') === 'S' && near(g('ζ'), 1, 0.012), won: 'ζ = 1 gives E = −½ Ha exactly, because the trial family contains the true 1s orbital. A Gaussian never gets there.' },
+    '5-3': { ask: 'Make the Slater determinant vanish.', ok: (g) => g('Ψ') === 'S' && g('spins') === 'same' && g('a') === g('b'), won: 'Two equal columns make a determinant zero, so two electrons of the same spin cannot occupy one orbital.' },
+    '6-4': { ask: 'Get the trial density into the global minimum, not the local one.', ok: (g, t) => t.includes('global min'), won: 'E[n] is lowest at the density closest to n₀. The remaining gap to E₀ is the limit of a Gaussian trial.' },
+    '7-2': { ask: 'Find the r_s at which the electron gas is most strongly bound in this model.', ok: (g) => near(g('r_s'), 4.82, 0.07), won: 'The minimum sits at r_s = 4.82 bohr, where kinetic pressure and exchange attraction balance.' },
+    '8-1': { ask: 'Which value of λ makes the real and Kohn–Sham kinetic energies identical?', ok: (g) => g('λ') === 0, won: 'At λ = 0 the electrons do not repel, so the real system already is its own Kohn–Sham system.' },
+    '8-6': { ask: 'Break it: pick a mixing α for which the SCF loop never settles, then let it run past 40 iterations.', ok: (g, t) => g('α') >= 0.85 && after(t, 'iteration') >= 40, won: 'Too much of n_out goes back in, and a whole electron sloshes between the atoms. Real codes hit this too.' },
+    '9-7': { ask: 'Move outward in helium to the point where the reduced gradient s first passes 1.', ok: (g, t) => near(after(t, 's(r)'), 1, 0.03) && g('r') > 0.4, won: 'Beyond this point the density changes faster than its own local wavelength, and gradient corrections matter.' },
+    '9-11': { ask: 'Choose ω so that short-range and long-range parts are equal at r = 3 bohr.', ok: (g) => near(g('ω'), 0.159, 0.005), won: 'erf(ωr) = ½ at ωr = 0.477, so ω = 0.159 bohr⁻¹. HSE06 uses a smaller value, 0.106.' },
+    '10-2': { ask: 'Heat the ferromagnet above its ordering temperature.', ok: (g) => g('J') === 1 && g('T') >= 2.35, won: 'Above T_c = 2.27 |J|/k_B thermal flips win and the average moment per atom falls to zero.' },
+    '10-5': { ask: 'Lower the density until the exchange-only gas prefers full spin polarisation.', ok: (g) => g('r_s') >= 5.45, won: 'Past r_s = 5.45 exchange beats kinetic energy. Correlation pushes the real transition to much lower density.' },
+    '11-1': { ask: 'For which interaction strength is the Kohn–Sham product the exact wavefunction?', ok: (g) => g('λ') === 0, won: 'Only at λ = 0. For any repulsion the densities agree but the wavefunctions do not.' },
+    '11-6': { ask: 'Switch dispersion on and find the distance where two argon atoms sit.', ok: (g) => g('dispersion') === true && near(g('R'), 3.82, 0.05), won: 'With the −C₆/R⁶ term the well appears at 3.82 Å. Without it the atoms are barely bound.' },
+    '12-2': { ask: 'Raise the cutoff until the plane-wave fit is within 5 % of the target.', ok: (g, t) => { const m = t.replace(/−/g, '-').match(/(\d+(\.\d+)?) ?%/); return !!m && +m[1] < 5; }, won: 'It takes far more plane waves than Gaussians: a sharp cusp contains very short wavelengths.' },
+    '12-8': { ask: 'With a 4×4 grid, cut the number of irreducible k-points from 6 to 3.', ok: (g) => g('M') === 4 && g('grid') === 'mp', won: 'Shifting the grid off Γ avoids the special points, so symmetry folds sixteen points onto three.' },
+  };
+})();
