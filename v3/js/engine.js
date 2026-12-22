@@ -310,7 +310,7 @@
   DFT.safeMath = (html) => (html || '').replace(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g, (m) => m.replace(/</g, '\\lt '));
   DFT.typeset = function (els) {
     els = els.filter((e) => e && !e._ts); if (!els.length || !window.MathJax || !MathJax.typesetPromise) return Promise.resolve();
-    els.forEach((e) => (e._ts = true)); return MathJax.typesetPromise(els).catch((e) => console.warn(e));
+    els.forEach((e) => (e._ts = true)); const shown = () => els.forEach((e) => e.classList.add("set")); return MathJax.typesetPromise(els).then(shown, (e) => { console.warn(e); shown(); });
   };
 
   /** figure(host, def, {el, stepAt}) → instance {run(bool), step(n), theme(), destroy(), controls} */

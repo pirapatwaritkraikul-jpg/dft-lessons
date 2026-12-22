@@ -169,3 +169,5 @@ mjx-container { color: inherit; } mjx-container svg { max-width: none; }
 }
 .fig.max.max { margin: 0; inset: 0; width: 100vw; height: 100dvh; max-width: none; padding: 14px 20px 18px; border-radius: 0; overflow: auto; }
 @media (max-width: 1079px) and (orientation: portrait) { .fig.max.max .vizwrap { height: min(150vw, 64dvh); } }
+/* words appear once their equations are set, never as raw TeX */
+.beat .words > :not(h2, .fig) { transition: opacity .35s; } .beat .words:not(.set) > :not(h2, .fig) { opacity: 0; }

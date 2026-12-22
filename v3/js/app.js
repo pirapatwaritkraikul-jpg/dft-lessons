@@ -182,6 +182,7 @@
     new IntersectionObserver((es, ob) => { if (!es[0].isIntersecting) return; ob.disconnect(); S2 = DFT.sculpt(a, { i: nx - 1, place: (w, h) => (desk() ? { x: w * 0.23, y: -h * 0.04, size: Math.min(h * 0.86, w * 0.5) } : { x: w * 0.05, y: -h * 0.2, size: Math.min(w * 0.9, h * 0.52) }) }); if (S2) { dress(S2, nx); a.firstChild.before(a.querySelector('.sculpt')); } }, { rootMargin: '60% 0px' }).observe(a);
 
     layout(); const go = /^#s(\d+)$/.exec(location.hash); if (go && beats[go[1] - 1]) requestAnimationFrame(() => jump(beats[go[1] - 1]));
+    setTimeout(() => beats.forEach((b) => b.words.classList.add('set')), 12000); // if the maths library never arrives, show the text anyway
     DFT._beats = beats; DFT._jump = jump; DFT.mathReady = async () => { for (const b of [...beats].sort((x, y) => Math.abs(x.i - cur) - Math.abs(y.i - cur))) { await DFT.typeset([b.words]); layout(); } };
   };
 
