@@ -5,7 +5,13 @@ plane-wave calculations. Every figure computes the equation shown beside it, liv
 and the physics changes. Examples include a real 1D Kohn–Sham SCF solver, LDA/GGA functionals, a 3D Brillouin zone
 and plane-wave band structures.
 
-**Open the lessons:** https://pirapatwaritkraikul-jpg.github.io/dft-lessons/
+**Open the lessons (version 2):** https://pirapatwaritkraikul-jpg.github.io/dft-lessons/v2/
+
+Version 1: https://pirapatwaritkraikul-jpg.github.io/dft-lessons/
+
+Version 2 presents the course as a contour map of an electron density: twelve iso-density sheets, one per lesson,
+computed live from a water molecule you can drag. Plots follow the light or dark theme and are set like journal
+figures, 22 "try it" tasks are checked by the page itself, and controls stay full size on a phone.
 
 | | |
 |---|---|
@@ -44,6 +50,9 @@ js/chNN.js            the sections and live figures of chapter NN (used by both 
 js/lessons.js         lesson goals, key takeaways and quiz questions
 js/site.js            lesson-page and home-page runtime
 css/site.css          lesson site styles      css/deck.css   slide-mode styles
+v2/                   version 2: engine.js (figures, theme), relief.js (contour model), app.js (pages),
+                      challenges.js (self-checking tasks), chNN.js (figures), css/site.css
+tools/build-v2.mjs    regenerates v2/index.html and v2/NN.html
 tools/build.mjs       regenerates index.html, lessons/*.html and slides/index.html
 ```
 
